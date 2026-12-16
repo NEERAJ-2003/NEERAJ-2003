@@ -231,7 +231,7 @@ function renderCardChrome(palette, label, command, { width = 1280, isSample = fa
 async function renderHeaderCard(config, themeMode, palette, avatarGrid) {
   const width = 1280;
   const height = 420;
-  const shades = getAvatarShades(themeMode);
+  const shades = getAvatarShades(themeMode, palette);
 
   // Left: 40x40 portrait grid
   const cell = 9;

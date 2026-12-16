@@ -16,10 +16,10 @@
   src: url('data:font/woff2;base64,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') format('woff2');
 }
     svg, text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .card-bg { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 1.5; }
-    .txt-main { fill: #1E0B0C; }
-    .txt-sec { fill: #7A5E5A; }
-    .txt-acc { fill: #E1141A; }
+    .card-bg { fill: #F4F7FF; stroke: #D2DDF7; stroke-width: 1.5; }
+    .txt-main { fill: #0B122E; }
+    .txt-sec { fill: #57648A; }
+    .txt-acc { fill: #2558F5; }
     .pop-in {
       animation: popIn 12s ease-out both infinite;
       transform-box: fill-box;
@@ -54,7 +54,7 @@
   <rect class="card-bg" x="1" y="1" width="628" height="208" rx="14"/>
   
     <g class="proj-body" style="animation-delay:0.48s">
-      <rect x="28" y="28" width="14" height="14" rx="3" fill="#E1141A"/>
+      <rect x="28" y="28" width="14" height="14" rx="3" fill="#2558F5"/>
       <text x="52" y="40" font-size="18" font-weight="700" class="txt-main">Brain-Tumor-CNN-GA</text>
       <text x="602" y="40" text-anchor="end" font-size="16" class="txt-sec">↗</text>
       <text x="28" y="84" font-size="14" class="txt-sec">MRI brain tumor classification optimizing Deep CNNs</text>
@@ -62,13 +62,13 @@
       <circle cx="35" cy="169" r="5.5" fill="#3572A5"/>
       <text x="48" y="174" font-size="13" font-weight="600" class="txt-main">Python</text>
       
-      <rect x="548" y="156" width="54" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <rect x="548" y="156" width="54" height="26" rx="6" fill="#E5ECFC" stroke="#D2DDF7" stroke-width="1"/>
       <text x="575" y="173" text-anchor="middle" font-size="11.5" font-weight="600" class="txt-sec">MRI</text>
     
-      <rect x="421.6" y="156" width="118.39999999999999" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <rect x="421.6" y="156" width="118.39999999999999" height="26" rx="6" fill="#E5ECFC" stroke="#D2DDF7" stroke-width="1"/>
       <text x="480.8" y="173" text-anchor="middle" font-size="11.5" font-weight="600" class="txt-sec">Genetic Algo</text>
     
-      <rect x="328" y="156" width="85.6" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <rect x="328" y="156" width="85.6" height="26" rx="6" fill="#E5ECFC" stroke="#D2DDF7" stroke-width="1"/>
       <text x="370.8" y="173" text-anchor="middle" font-size="11.5" font-weight="600" class="txt-sec">Deep CNN</text>
     
     </g>

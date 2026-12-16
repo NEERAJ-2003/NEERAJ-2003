@@ -162,9 +162,12 @@ export async function buildAvatarGrid(avatarPath, gridSize = 40, cropOverride = 
  * Index 0 = empty background square.
  * Index 1..7 = brightest highlight -> darkest shadow/hair.
  */
-export function getAvatarShades(themeMode) {
-  if (themeMode === 'dark') {
-    return ['#24100F', '#FF787C', '#FF5257', '#E1141A', '#BF1218', '#961015', '#6E0E13', '#4F0B10'];
+export function getAvatarShades(themeMode, palette = null) {
+  if (Array.isArray(palette?.avatarShades) && palette.avatarShades.length === 8) {
+    return palette.avatarShades;
   }
-  return ['#F1E2DD', '#FADCD7', '#F4B0A8', '#EA7C73', '#E1141A', '#B81015', '#8C0B10', '#5A0609'];
+  if (themeMode === 'dark') {
+    return ['#101633', '#82B8FF', '#589BFF', '#2E6BFF', '#2150D6', '#1B3BA6', '#162978', '#131E54'];
+  }
+  return ['#E5ECFC', '#D9E6FE', '#A6C4FC', '#6B96FA', '#2E6BFF', '#1E46C7', '#152E99', '#0D1C6E'];
 }

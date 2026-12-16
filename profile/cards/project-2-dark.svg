@@ -16,10 +16,10 @@
   src: url('data:font/woff2;base64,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') format('woff2');
 }
     svg, text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .card-bg { fill: #140A0B; stroke: #2E1A1C; stroke-width: 1.5; }
-    .txt-main { fill: #FBF3EC; }
-    .txt-sec { fill: #A98F8B; }
-    .txt-acc { fill: #E1141A; }
+    .card-bg { fill: #090C1C; stroke: #182046; stroke-width: 1.5; }
+    .txt-main { fill: #EEF2FF; }
+    .txt-sec { fill: #8A96B8; }
+    .txt-acc { fill: #2E6BFF; }
     .pop-in {
       animation: popIn 12s ease-out both infinite;
       transform-box: fill-box;
@@ -54,7 +54,7 @@
   <rect class="card-bg" x="1" y="1" width="628" height="208" rx="14"/>
   
     <g class="proj-body" style="animation-delay:0.16s">
-      <rect x="28" y="28" width="14" height="14" rx="3" fill="#E1141A"/>
+      <rect x="28" y="28" width="14" height="14" rx="3" fill="#2E6BFF"/>
       <text x="52" y="40" font-size="18" font-weight="700" class="txt-main">Nj-react-portflio-with-chatbot</text>
       <text x="602" y="40" text-anchor="end" font-size="16" class="txt-sec">↗</text>
       <text x="28" y="84" font-size="14" class="txt-sec">Interactive developer portfolio with Freya AI</text>
@@ -62,13 +62,13 @@
       <circle cx="35" cy="169" r="5.5" fill="#f1e05a"/>
       <text x="48" y="174" font-size="13" font-weight="600" class="txt-main">JavaScript</text>
       
-      <rect x="548" y="156" width="54" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+      <rect x="548" y="156" width="54" height="26" rx="6" fill="#101633" stroke="#182046" stroke-width="1"/>
       <text x="575" y="173" text-anchor="middle" font-size="11.5" font-weight="600" class="txt-sec">Vite</text>
     
-      <rect x="454.4" y="156" width="85.6" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+      <rect x="454.4" y="156" width="85.6" height="26" rx="6" fill="#101633" stroke="#182046" stroke-width="1"/>
       <text x="497.2" y="173" text-anchor="middle" font-size="11.5" font-weight="600" class="txt-sec">Tailwind</text>
     
-      <rect x="360.79999999999995" y="156" width="85.6" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+      <rect x="360.79999999999995" y="156" width="85.6" height="26" rx="6" fill="#101633" stroke="#182046" stroke-width="1"/>
       <text x="403.59999999999997" y="173" text-anchor="middle" font-size="11.5" font-weight="600" class="txt-sec">React 19</text>
     
     </g>
