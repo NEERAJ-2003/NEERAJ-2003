@@ -5,9 +5,10 @@ import sharp from 'sharp';
  * Generates a 40x40 matrix of shade levels (0 = background/empty, 1..7 = face/foreground)
  * from profile/avatar.jpg using sharp.
  *
- * Works cleanly with both plain light-background headshots and dark-background portraits.
+ * Supports optional `crop` overrides from config (`{ left, top, size }` in 0..1 fractions)
+ * and defaults to a tight hair-to-chin portrait crop.
  */
-export async function buildAvatarGrid(avatarPath, gridSize = 40) {
+export async function buildAvatarGrid(avatarPath, gridSize = 40, cropOverride = null) {
   if (!fs.existsSync(avatarPath)) {
     return Array.from({ length: gridSize }, () => Array(gridSize).fill(0));
   }
@@ -16,20 +17,20 @@ export async function buildAvatarGrid(avatarPath, gridSize = 40) {
   const meta = await image.metadata();
   const w = meta.width || 400;
   const h = meta.height || 400;
+  const minDim = Math.min(w, h);
 
-  // Tighter crop focused on hair-to-chin / upper torso portrait area
-  const cropSize = Math.round(Math.min(w, h) * 0.72);
-  const left = Math.max(0, Math.round((w - cropSize) * 0.5));
-  const top = Math.max(0, Math.round((h - cropSize) * 0.18));
+  // Tight hair-to-chin portrait crop
+  const sizeFrac = cropOverride?.size ?? 0.54;
+  const leftFrac = cropOverride?.left ?? 0.25;
+  const topFrac = cropOverride?.top ?? 0.11;
+
+  const cropSize = Math.max(40, Math.round(minDim * sizeFrac));
+  const left = Math.max(0, Math.min(w - cropSize, Math.round(w * leftFrac)));
+  const top = Math.max(0, Math.min(h - cropSize, Math.round(h * topFrac)));
 
   const { data } = await image
-    .extract({
-      left,
-      top,
-      width: Math.min(cropSize, w - left),
-      height: Math.min(cropSize, h - top),
-    })
-    .resize(gridSize, gridSize, { fit: 'cover' })
+    .extract({ left, top, width: cropSize, height: cropSize })
+    .resize(gridSize, gridSize, { fit: 'cover', kernel: sharp.kernel.lanczos3 })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
@@ -39,101 +40,117 @@ export async function buildAvatarGrid(avatarPath, gridSize = 40) {
     const r = data[i * 3];
     const g = data[i * 3 + 1];
     const b = data[i * 3 + 2];
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    // Down-weight blue channel slightly so cool rim lighting doesn't speckle dark hair
+    const lum = 0.42 * r + 0.48 * g + 0.10 * b;
     pixels.push({ r, g, b, lum });
   }
 
-  // Sample border corners to determine whether the photo has a light or dark background
-  const borderIndices = [];
+  // Detect whether outer corners are light or dark
+  const cornerIdx = [
+    0, 1, gridSize,
+    gridSize - 1, gridSize - 2, 2 * gridSize - 1,
+    (gridSize - 1) * gridSize,
+    gridSize * gridSize - 1,
+  ];
+  const avgCornerLum = cornerIdx.reduce((s, idx) => s + pixels[idx].lum, 0) / cornerIdx.length;
+  const isLightBg = avgCornerLum > 165;
+
+  // Separate background from foreground head/neck
+  const isBg = new Array(gridSize * gridSize).fill(false);
+  const visited = new Uint8Array(gridSize * gridSize);
+  const queue = [];
+
+  const isBgPixel = (idx, x, y) => {
+    const { r, g, b, lum } = pixels[idx];
+    if (isLightBg) {
+      return lum >= Math.max(178, avgCornerLum - 25);
+    }
+
+    // Protect warm skin tones and central head/face silhouette
+    const isWarm = r >= b + 4 && lum > 55;
+    if (isWarm) return false;
+
+    const dx = (x - gridSize * 0.51) / (gridSize * 0.34);
+    const dy = (y - gridSize * 0.49) / (gridSize * 0.41);
+    if (dx * dx + dy * dy < 0.88) return false;
+
+    // Outside the head ellipse: dark blue background / monitor / dark edges
+    return (b > r + 10 && lum < 135) || lum < 48;
+  };
+
   for (let y = 0; y < gridSize; y += 1) {
     for (let x = 0; x < gridSize; x += 1) {
-      if (x <= 1 || x >= gridSize - 2 || y <= 1) {
-        borderIndices.push(y * gridSize + x);
-      }
-    }
-  }
-  const avgBorderLum =
-    borderIndices.reduce((acc, idx) => acc + pixels[idx].lum, 0) / borderIndices.length;
-  const isLightBg = avgBorderLum > 165;
-
-  // Flood-fill / detect background from top & side borders
-  const isBg = new Array(gridSize * gridSize).fill(false);
-  if (isLightBg) {
-    const threshold = Math.max(180, avgBorderLum - 28);
-    for (let i = 0; i < pixels.length; i += 1) {
-      if (pixels[i].lum >= threshold) isBg[i] = true;
-    }
-  } else {
-    // Dark/colored background: flood-fill from top/left/right border pixels that stay dark or cool-blue
-    const queue = [];
-    const visited = new Uint8Array(gridSize * gridSize);
-    const isBgCandidate = (idx, x, y) => {
-      const { r, g, b, lum } = pixels[idx];
-      // Protect center face ellipse from accidental flood
-      const dx = (x - gridSize * 0.5) / (gridSize * 0.28);
-      const dy = (y - gridSize * 0.45) / (gridSize * 0.34);
-      if (dx * dx + dy * dy < 0.72) return false;
-      const isCoolDark = b > r + 8 && lum < 120;
-      const isVeryDark = lum < 52;
-      return isCoolDark || isVeryDark;
-    };
-
-    for (let y = 0; y < gridSize; y += 1) {
-      for (let x = 0; x < gridSize; x += 1) {
-        if (x === 0 || x === gridSize - 1 || y === 0) {
-          const idx = y * gridSize + x;
-          if (isBgCandidate(idx, x, y)) {
-            visited[idx] = 1;
-            isBg[idx] = true;
-            queue.push([x, y]);
-          }
+      if (x === 0 || x === gridSize - 1 || y === 0 || y === gridSize - 1) {
+        const idx = y * gridSize + x;
+        if (isBgPixel(idx, x, y)) {
+          visited[idx] = 1;
+          isBg[idx] = true;
+          queue.push([x, y]);
         }
       }
     }
+  }
 
-    while (queue.length > 0) {
-      const [cx, cy] = queue.shift();
+  while (queue.length > 0) {
+    const [cx, cy] = queue.shift();
+    for (const [nx, ny] of [
+      [cx + 1, cy],
+      [cx - 1, cy],
+      [cx, cy + 1],
+      [cx, cy - 1],
+    ]) {
+      if (nx < 0 || ny < 0 || nx >= gridSize || ny >= gridSize) continue;
+      const nIdx = ny * gridSize + nx;
+      if (visited[nIdx]) continue;
+      if (isBgPixel(nIdx, nx, ny)) {
+        visited[nIdx] = 1;
+        isBg[nIdx] = true;
+        queue.push([nx, ny]);
+      }
+    }
+  }
+
+  // Despeckle stray isolated background/foreground pixels
+  const cleanedBg = [...isBg];
+  for (let y = 1; y < gridSize - 1; y += 1) {
+    for (let x = 1; x < gridSize - 1; x += 1) {
+      const idx = y * gridSize + x;
+      let fgNeighbors = 0;
       for (const [nx, ny] of [
-        [cx + 1, cy],
-        [cx - 1, cy],
-        [cx, cy + 1],
-        [cx, cy - 1],
+        [x + 1, y],
+        [x - 1, y],
+        [x, y + 1],
+        [x, y - 1],
       ]) {
-        if (nx < 0 || ny < 0 || nx >= gridSize || ny >= gridSize) continue;
-        const nIdx = ny * gridSize + nx;
-        if (visited[nIdx]) continue;
-        if (isBgCandidate(nIdx, nx, ny)) {
-          visited[nIdx] = 1;
-          isBg[nIdx] = true;
-          queue.push([nx, ny]);
-        }
+        if (!isBg[ny * gridSize + nx]) fgNeighbors += 1;
       }
+      if (!isBg[idx] && fgNeighbors <= 1) cleanedBg[idx] = true;
+      if (isBg[idx] && fgNeighbors >= 3) cleanedBg[idx] = false;
     }
   }
 
-  // Compute foreground luminance percentiles for crisp 7-shade quantization
+  // Contrast-normalize foreground luminance across 7 shades
   const fgLums = pixels
-    .filter((_, idx) => !isBg[idx])
+    .filter((_, idx) => !cleanedBg[idx])
     .map((p) => p.lum)
     .sort((a, b) => a - b);
 
-  const minLum = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.04)] : 20;
-  const maxLum = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.96)] : 230;
-  const span = Math.max(20, maxLum - minLum);
+  const minLum = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.05)] : 15;
+  const maxLum = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.96)] : 225;
+  const span = Math.max(25, maxLum - minLum);
 
   const grid = Array.from({ length: gridSize }, () => Array(gridSize).fill(0));
   for (let y = 0; y < gridSize; y += 1) {
     for (let x = 0; x < gridSize; x += 1) {
       const idx = y * gridSize + x;
-      if (isBg[idx]) {
+      if (cleanedBg[idx]) {
         grid[y][x] = 0;
         continue;
       }
-      // Normalized brightness: 0 = darkest (hair/shadows), 1 = brightest (skin highlights)
       const norm = Math.max(0, Math.min(1, (pixels[idx].lum - minLum) / span));
-      // Quantize to 1..7 (1 = brightest highlight, 7 = darkest shadow/hair)
-      const shade = Math.min(7, Math.max(1, 7 - Math.floor(norm * 6.99)));
-      grid[y][x] = shade;
+      const curved = Math.pow(norm, 0.92);
+      // 1 = brightest skin highlight, 7 = darkest hair/brows/eyes
+      grid[y][x] = Math.min(7, Math.max(1, 7 - Math.floor(curved * 6.99)));
     }
   }
 
@@ -141,18 +158,13 @@ export async function buildAvatarGrid(avatarPath, gridSize = 40) {
 }
 
 /**
- * 7-shade palette for light and dark mode so the face flips naturally between themes:
- * - Light mode: shade 1 (highlights) is faint warm blush, shade 7 (hair/eyes) is deep crimson.
- * - Dark mode: shade 1 (highlights) is bright glowing red-pink, shade 7 (hair/shadows) is deep dark maroon.
- * Wait — actually in dark mode, bright skin = brighter red squares and dark hair = darker squares!
- * And in light mode, dark hair = darker red squares and bright skin = lighter red squares!
- * Both read like a natural monochrome red portrait!
+ * 7-shade palette for light and dark mode so the face always reads naturally as a face.
+ * Index 0 = empty background square.
+ * Index 1..7 = brightest highlight -> darkest shadow/hair.
  */
 export function getAvatarShades(themeMode) {
   if (themeMode === 'dark') {
-    // 0 = empty bg, 1 = brightest skin highlight -> 7 = darkest hair/shadow
-    return ['#24100F', '#FF8588', '#FF5A5E', '#E1141A', '#B51117', '#860F14', '#5A0D12', '#3B0B0E'];
+    return ['#24100F', '#FF787C', '#FF5257', '#E1141A', '#BF1218', '#961015', '#6E0E13', '#4F0B10'];
   }
-  // Light mode: 0 = empty bg, 1 = brightest skin highlight -> 7 = darkest hair/shadow
-  return ['#F1E2DD', '#F9DBD6', '#F4B6AE', '#EC867D', '#E1141A', '#BA1015', '#920C10', '#5E070A'];
+  return ['#F1E2DD', '#FADCD7', '#F4B0A8', '#EA7C73', '#E1141A', '#B81015', '#8C0B10', '#5A0609'];
 }

@@ -275,9 +275,9 @@ async function renderHeaderCard(config, themeMode, palette, avatarGrid) {
       if (isLetter) {
         const delay = (0.35 + c * 0.032 + r * 0.015).toFixed(2);
         const litColor = themeMode === 'dark' ? palette.squares[4] : palette.squares[3];
-        const midColor = themeMode === 'dark' ? palette.squares[2] : palette.squares[1];
         nameRects.push(
-          `<rect class="name-sq" style="--base:${palette.squares[0]};--mid:${midColor};--lit:${litColor};animation-delay:${delay}s" x="${x}" y="${y}" width="${nSq}" height="${nSq}" rx="3" fill="${litColor}"/>`
+          `<rect x="${x}" y="${y}" width="${nSq}" height="${nSq}" rx="3" fill="${palette.squares[0]}"/>` +
+            `<rect class="name-sq" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${nSq}" height="${nSq}" rx="3" fill="${litColor}"/>`
         );
       } else {
         const baseFill = noise > 0.72 ? palette.squares[1] : palette.squares[0];
@@ -303,27 +303,29 @@ async function renderHeaderCard(config, themeMode, palette, avatarGrid) {
   const extraCss = `
     .name-sq {
       animation: nameLight ${LOOP_SECONDS}s ease-in-out both infinite;
+      transform-box: fill-box;
+      transform-origin: center;
     }
     @keyframes nameLight {
-      0% { fill: var(--base); opacity: 0.75; }
-      5% { fill: var(--mid); opacity: 1; }
-      10% { fill: var(--lit); opacity: 1; }
-      15% { fill: #FFFFFF; opacity: 1; }
-      20% { fill: var(--lit); opacity: 1; }
-      82% { fill: var(--lit); opacity: 1; }
-      90% { fill: var(--base); opacity: 0.6; }
-      100% { fill: var(--base); opacity: 0.75; }
+      0% { opacity: 0; transform: scale(0.6); }
+      5% { opacity: 1; transform: scale(1.06); }
+      10% { opacity: 1; transform: scale(1); }
+      15% { filter: brightness(1.35); }
+      22% { filter: brightness(1); opacity: 1; }
+      82% { opacity: 1; transform: scale(1); }
+      90% { opacity: 0; transform: scale(0.6); }
+      100% { opacity: 0; transform: scale(0.6); }
     }
     .bg-flicker {
       animation: bgPulse ${LOOP_SECONDS}s ease-in-out both infinite;
     }
     @keyframes bgPulse {
-      0% { fill: ${palette.squares[2]}; opacity: 0.9; }
-      6% { fill: ${palette.squares[1]}; opacity: 0.75; }
-      12% { fill: ${palette.squares[0]}; opacity: 0.9; }
-      82% { fill: ${palette.squares[0]}; opacity: 0.9; }
-      90% { fill: ${palette.squares[1]}; opacity: 0.85; }
-      100% { fill: ${palette.squares[2]}; opacity: 0.9; }
+      0% { opacity: 1; }
+      6% { opacity: 0.35; }
+      12% { opacity: 1; }
+      82% { opacity: 1; }
+      90% { opacity: 0.4; }
+      100% { opacity: 1; }
     }
     .meta-fade {
       animation: fadeCycle ${LOOP_SECONDS}s ease-out both infinite;
@@ -680,7 +682,8 @@ async function renderStreakCard(calendarData, isSample, palette) {
         const delay = (0.7 + streakIndex * 0.045).toFixed(2);
         streakIndex += 1;
         cells.push(
-          `<rect class="streak-lit" style="--base:${palette.squares[lvl]};--peak:${palette.squares[4]};animation-delay:${delay}s" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.squares[4]}"/>`
+          `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.squares[0]}"/>` +
+            `<rect class="streak-lit" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.squares[4]}"/>`
         );
       } else if (lvl > 0) {
         const delay = (wIdx * 0.014).toFixed(2);
@@ -720,15 +723,16 @@ async function renderStreakCard(calendarData, isSample, palette) {
   const extraCss = `
     .streak-lit {
       animation: streakGlow ${LOOP_SECONDS}s ease-in-out both infinite;
+      transform-box: fill-box;
+      transform-origin: center;
     }
     @keyframes streakGlow {
-      0% { fill: ${palette.squares[0]}; opacity: 0.5; }
-      6% { fill: var(--base); opacity: 1; }
-      14% { fill: #FFFFFF; opacity: 1; }
-      20% { fill: var(--peak); opacity: 1; }
-      82% { fill: var(--peak); opacity: 1; }
-      90% { fill: ${palette.squares[0]}; opacity: 0.45; }
-      100% { fill: ${palette.squares[0]}; opacity: 0.5; }
+      0% { opacity: 0; transform: scale(0.5); }
+      7% { opacity: 1; transform: scale(1.15); filter: brightness(1.3); }
+      14% { opacity: 1; transform: scale(1); filter: brightness(1); }
+      82% { opacity: 1; transform: scale(1); }
+      90% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 0; transform: scale(0.5); }
     }
     .meta-fade { animation: fadeCycle ${LOOP_SECONDS}s ease-out both infinite; }
   `;
@@ -965,7 +969,7 @@ async function validateSvg(name, content) {
 async function main() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
   const githubData = await loadGithubData();
-  const avatarGrid = await buildAvatarGrid(AVATAR_PATH, 40);
+  const avatarGrid = await buildAvatarGrid(AVATAR_PATH, 40, config.avatarCrop || null);
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
