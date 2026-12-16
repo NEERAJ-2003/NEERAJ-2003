@@ -1,0 +1,115 @@
+{
+  "username": "NEERAJ-2003",
+  "name": "NEERAJ",
+  "role": "Software Engineer · FastAPI, Django & AI Systems",
+  "location": "Bengaluru, India",
+  "about": [
+    {
+      "message": "building FastAPI microservices & AI org platforms at ZKTeco",
+      "date": "today",
+      "head": true
+    },
+    {
+      "message": "exploring cryptographic AI agent governance & RAG pipelines",
+      "date": "this week"
+    },
+    {
+      "message": "shipped Sentinel — tamper-evident audit layer for IBM Bob",
+      "date": "last month"
+    },
+    {
+      "message": "init: Software Engineer · Python, Django & ML systems",
+      "date": "2023"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "FastAPI", "slug": "fastapi" },
+    { "name": "Django", "slug": "django" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "React", "slug": "react" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "SQLAlchemy", "slug": "sqlalchemy" },
+    { "name": "Pydantic", "slug": "pydantic" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "AWS S3", "slug": "amazons3" },
+    { "name": "Tailwind", "slug": "tailwindcss" },
+    { "name": "Vite", "slug": "vite" },
+    { "name": "Git", "slug": "git" },
+    { "name": "GitHub", "slug": "github" },
+    { "name": "Vercel", "slug": "vercel" },
+    { "name": "Postman", "slug": "postman" }
+  ],
+  "projects": [
+    {
+      "name": "Sentinel",
+      "url": "https://github.com/NEERAJ-2003/Sentinel",
+      "description": "Real-time trust layer auditing AI agent actions with a SHA-256 hash chain.",
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "tags": ["FastAPI", "React", "SHA-256"]
+    },
+    {
+      "name": "Nj-react-portflio-with-chatbot",
+      "url": "https://github.com/NEERAJ-2003/Nj-react-portflio-with-chatbot",
+      "description": "Interactive developer portfolio with Freya AI assistant, API sandbox & arcade.",
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "tags": ["React 19", "Tailwind", "Vite"]
+    },
+    {
+      "name": "ledger-co",
+      "url": "https://github.com/NEERAJ-2003/ledger-co",
+      "description": "Full-stack e-commerce store with JWT auth, cart, checkout & admin panel.",
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "tags": ["FastAPI", "React", "JWT"]
+    },
+    {
+      "name": "Brain-Tumor-CNN-GA",
+      "url": "https://github.com/NEERAJ-2003/Brain-Tumor-Detection-using-CNN-and-Genetic-Algorithm",
+      "description": "MRI brain tumor classification optimizing Deep CNNs with Genetic Algorithms.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["Deep CNN", "Genetic Algo", "MRI"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Portfolio",
+      "slug": "vercel",
+      "url": "https://new-portfolio-red-zeta.vercel.app"
+    },
+    {
+      "label": "GitHub",
+      "slug": "github",
+      "url": "https://github.com/NEERAJ-2003"
+    },
+    {
+      "label": "LinkedIn",
+      "slug": "linkedin",
+      "url": "https://www.linkedin.com/in/neeraj-k-r-a1456b294"
+    },
+    {
+      "label": "Email",
+      "slug": "gmail",
+      "url": "mailto:devbyneeraj@gmail.com"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
