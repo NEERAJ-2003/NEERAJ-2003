@@ -75,7 +75,7 @@
     
       <g>
         <rect class="drop-blk" style="animation-delay:0.00s" x="64" y="260" width="54" height="14" rx="3" fill="#5A0D12"/><rect class="drop-blk" style="animation-delay:0.06s" x="64" y="242" width="54" height="14" rx="3" fill="#5A0D12"/><rect class="drop-blk" style="animation-delay:0.12s" x="64" y="224" width="54" height="14" rx="3" fill="#9A1218"/><rect class="drop-blk" style="animation-delay:0.18s" x="64" y="206" width="54" height="14" rx="3" fill="#9A1218"/><rect class="drop-blk" style="animation-delay:0.24s" x="64" y="188" width="54" height="14" rx="3" fill="#9A1218"/><rect class="drop-blk" style="animation-delay:0.30s" x="64" y="170" width="54" height="14" rx="3" fill="#E1141A"/><rect class="drop-blk" style="animation-delay:0.36s" x="64" y="152" width="54" height="14" rx="3" fill="#E1141A"/>
-        <text class="meta-fade txt-main" style="animation-delay:0.52s" x="91" y="142" text-anchor="middle" font-size="15" font-weight="700">251</text>
+        <text class="meta-fade txt-main" style="animation-delay:0.52s" x="91" y="142" text-anchor="middle" font-size="15" font-weight="700">252</text>
         <text x="91" y="300" text-anchor="middle" font-size="13" class="txt-sec">Commits</text>
       </g>
     
