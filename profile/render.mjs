@@ -369,7 +369,7 @@ async function renderAboutCard(config, palette) {
     const hash = shortHash(c.message + c.date);
     const delay = (0.25 + idx * 0.28).toFixed(2);
     const isHead = idx === 0 || c.head;
-    const msgX = isHead ? 286 : 168;
+    const msgX = isHead ? 302 : 168;
     const headBadge = isHead
       ? `<text x="168" y="${y + 5}" font-size="14" font-weight="700" fill="${palette.squares[3]}">(HEAD -&gt; main)</text>`
       : '';
