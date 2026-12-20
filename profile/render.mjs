@@ -875,52 +875,56 @@ async function renderFooterCard(palette) {
   return wrapSvg({ width, height, palette, fontCss, extraCss, body, title: 'Git Push Footer' });
 }
 
-function buildPicture(name, alt, width) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg"><img src="profile/cards/${name}-dark.svg" alt="${escapeXml(alt)}" width="${width}"></picture>`;
+function buildPicture(name, alt, width, hashes = {}) {
+  const darkHash = hashes[`${name}-dark.svg`];
+  const lightHash = hashes[`${name}-light.svg`];
+  const darkSrc = `profile/cards/${name}-dark.svg${darkHash ? `?v=${darkHash}` : ''}`;
+  const lightSrc = `profile/cards/${name}-light.svg${lightHash ? `?v=${lightHash}` : ''}`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${darkSrc}"><source media="(prefers-color-scheme: light)" srcset="${lightSrc}"><img src="${darkSrc}" alt="${escapeXml(alt)}" width="${width}"></picture>`;
 }
 
-function generateReadme(config) {
+function generateReadme(config, hashes = {}) {
   const projects = config.projects || [];
   const links = config.links || [];
 
   const projectRow1 = projects
     .slice(0, 2)
-    .map((p, i) => `<a href="${p.url}">${buildPicture(`project-${i + 1}`, `${p.name} repository card`, '49%')}</a>`)
+    .map((p, i) => `<a href="${p.url}">${buildPicture(`project-${i + 1}`, `${p.name} repository card`, '49%', hashes)}</a>`)
     .join(' ');
   const projectRow2 = projects
     .slice(2, 4)
-    .map((p, i) => `<a href="${p.url}">${buildPicture(`project-${i + 3}`, `${p.name} repository card`, '49%')}</a>`)
+    .map((p, i) => `<a href="${p.url}">${buildPicture(`project-${i + 3}`, `${p.name} repository card`, '49%', hashes)}</a>`)
     .join(' ');
 
   const visibleLinks = links.slice(0, 4);
   const linkWidth =
     visibleLinks.length === 3 ? '32%' : visibleLinks.length === 2 ? '49%' : visibleLinks.length === 1 ? '100%' : '23%';
   const linksRow = visibleLinks
-    .map((l, i) => `<a href="${l.url}">${buildPicture(`link-${i + 1}`, `${l.label} link button`, linkWidth)}</a>`)
+    .map((l, i) => `<a href="${l.url}">${buildPicture(`link-${i + 1}`, `${l.label} link button`, linkWidth, hashes)}</a>`)
     .join(' ');
 
   return `<p align="center">
-  ${buildPicture('header', `${config.name} — ${config.role}`, '100%')}
+  ${buildPicture('header', `${config.name} — ${config.role}`, '100%', hashes)}
 </p>
 
 <p align="center">
-  ${buildPicture('about', `About ${config.name} git log`, '100%')}
+  ${buildPicture('about', `About ${config.name} git log`, '100%', hashes)}
 </p>
 
 <p align="center">
-  ${buildPicture('stack', 'Tech stack grid', '100%')}
+  ${buildPicture('stack', 'Tech stack grid', '100%', hashes)}
 </p>
 
 <p align="center">
-  ${buildPicture('stats', 'GitHub statistics', '49%')} ${buildPicture('languages', 'Top languages breakdown', '49%')}
+  ${buildPicture('stats', 'GitHub statistics', '49%', hashes)} ${buildPicture('languages', 'Top languages breakdown', '49%', hashes)}
 </p>
 
 <p align="center">
-  ${buildPicture('streak', 'GitHub contribution streak', '100%')}
+  ${buildPicture('streak', 'GitHub contribution streak', '100%', hashes)}
 </p>
 
 <p align="center">
-  ${buildPicture('projects-heading', 'Featured projects heading', '100%')}
+  ${buildPicture('projects-heading', 'Featured projects heading', '100%', hashes)}
 </p>
 
 <p align="center">
@@ -936,7 +940,7 @@ function generateReadme(config) {
 </p>
 
 <p align="center">
-  ${buildPicture('footer', 'git push origin main — Everything up-to-date', '100%')}
+  ${buildPicture('footer', 'git push origin main — Everything up-to-date', '100%', hashes)}
 </p>
 `;
 }
@@ -1001,12 +1005,14 @@ async function main() {
     outputs.push([`footer-${mode}.svg`, await renderFooterCard(palette)]);
   }
 
+  const hashes = {};
   for (const [filename, svg] of outputs) {
     await validateSvg(filename, svg);
     await fs.writeFile(path.join(CARDS_DIR, filename), svg, 'utf8');
+    hashes[filename] = crypto.createHash('sha1').update(svg).digest('hex').slice(0, 8);
   }
 
-  const readme = generateReadme(config);
+  const readme = generateReadme(config, hashes);
   await fs.writeFile(README_PATH, readme, 'utf8');
 
   console.log(
