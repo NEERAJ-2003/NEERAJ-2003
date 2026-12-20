@@ -816,8 +816,8 @@ async function renderProjectCard(project, index, palette) {
   return wrapSvg({ width, height, palette, fontCss, extraCss, body, title: project.name });
 }
 
-async function renderLinkCard(link, index, palette) {
-  const width = 300;
+async function renderLinkCard(link, index, palette, totalLinks = 4) {
+  const width = totalLinks === 3 ? 410 : totalLinks === 2 ? 630 : totalLinks === 1 ? 1280 : 300;
   const height = 84;
   const fontCss = await buildEmbeddedFontCss(`${link.label} ↗`);
   const delay = (index * 0.14).toFixed(2);
@@ -892,9 +892,11 @@ function generateReadme(config) {
     .map((p, i) => `<a href="${p.url}">${buildPicture(`project-${i + 3}`, `${p.name} repository card`, '49%')}</a>`)
     .join(' ');
 
-  const linksRow = links
-    .slice(0, 4)
-    .map((l, i) => `<a href="${l.url}">${buildPicture(`link-${i + 1}`, `${l.label} link button`, '23%')}</a>`)
+  const visibleLinks = links.slice(0, 4);
+  const linkWidth =
+    visibleLinks.length === 3 ? '32%' : visibleLinks.length === 2 ? '49%' : visibleLinks.length === 1 ? '100%' : '23%';
+  const linksRow = visibleLinks
+    .map((l, i) => `<a href="${l.url}">${buildPicture(`link-${i + 1}`, `${l.label} link button`, linkWidth)}</a>`)
     .join(' ');
 
   return `<p align="center">
@@ -988,8 +990,12 @@ async function main() {
     for (let i = 0; i < Math.min(4, (config.projects || []).length); i += 1) {
       outputs.push([`project-${i + 1}-${mode}.svg`, await renderProjectCard(config.projects[i], i, palette)]);
     }
-    for (let i = 0; i < Math.min(4, (config.links || []).length); i += 1) {
-      outputs.push([`link-${i + 1}-${mode}.svg`, await renderLinkCard(config.links[i], i, palette)]);
+    const linksCount = Math.min(4, (config.links || []).length);
+    for (let i = 0; i < linksCount; i += 1) {
+      outputs.push([`link-${i + 1}-${mode}.svg`, await renderLinkCard(config.links[i], i, palette, linksCount)]);
+    }
+    for (let i = linksCount; i < 4; i += 1) {
+      await fs.rm(path.join(CARDS_DIR, `link-${i + 1}-${mode}.svg`), { force: true });
     }
 
     outputs.push([`footer-${mode}.svg`, await renderFooterCard(palette)]);
