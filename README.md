@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=a00fdc65"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=26825ac7"><img src="profile/cards/streak-dark.svg?v=a00fdc65" alt="GitHub contribution streak" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=db297769"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=d55aa267"><img src="profile/cards/streak-dark.svg?v=db297769" alt="GitHub contribution streak" width="100%"></picture>
 </p>
 
 <p align="center">
