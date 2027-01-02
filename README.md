@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=2b30b795"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=bcd6fb80"><img src="profile/cards/stats-dark.svg?v=2b30b795" alt="GitHub statistics" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=48bf6e55"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=749bae75"><img src="profile/cards/languages-dark.svg?v=48bf6e55" alt="Top languages breakdown" width="49%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=8d94b4cf"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=836d9c09"><img src="profile/cards/stats-dark.svg?v=8d94b4cf" alt="GitHub statistics" width="49%"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=48bf6e55"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=749bae75"><img src="profile/cards/languages-dark.svg?v=48bf6e55" alt="Top languages breakdown" width="49%"></picture>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=f5ea12cc"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=87ed0378"><img src="profile/cards/streak-dark.svg?v=f5ea12cc" alt="GitHub contribution streak" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=99eaff87"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=901efbb9"><img src="profile/cards/streak-dark.svg?v=99eaff87" alt="GitHub contribution streak" width="100%"></picture>
 </p>
 
 <p align="center">
