@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=6c65fad3"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg?v=d1de4317"><img src="profile/cards/header-dark.svg?v=6c65fad3" alt="NEERAJ — Software Engineer · FastAPI, Django &amp; AI Systems" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=ae3c34a4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg?v=1c47cb9c"><img src="profile/cards/header-dark.svg?v=ae3c34a4" alt="Neeraj KR — Software Engineer · FastAPI, Django &amp; AI Systems" width="100%"></picture>
 </p>
 
 <p align="center">

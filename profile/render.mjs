@@ -228,131 +228,30 @@ function renderCardChrome(palette, label, command, { width = 1280, isSample = fa
   `;
 }
 
-async function renderHeaderCard(config, themeMode, palette, avatarGrid) {
+async function renderHeaderCard(config, themeMode, palette) {
   const width = 1280;
-  const height = 420;
-  const shades = getAvatarShades(themeMode, palette);
-
-  // Left: 40x40 portrait grid
-  const cell = 9;
-  const sq = 7;
-  const startX = 36;
-  const startY = 31;
-  const avatarRects = [];
-
-  for (let r = 0; r < avatarGrid.length; r += 1) {
-    for (let c = 0; c < avatarGrid[r].length; c += 1) {
-      const shadeIdx = avatarGrid[r][c];
-      const fill = shades[shadeIdx];
-      const x = startX + c * cell;
-      const y = startY + r * cell;
-      if (shadeIdx === 0) {
-        avatarRects.push(`<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="1.8" fill="${fill}"/>`);
-      } else {
-        const delay = ((r + c) * 0.02).toFixed(2);
-        avatarRects.push(
-          `<rect class="pop-in" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="1.8" fill="${fill}"/>`
-        );
-      }
-    }
-  }
-
-  // Right: 5x7 pixel font name in contribution-square grid
-  const { grid: nameGrid, rows, cols } = buildNameMatrix(config.name, 41, 9);
-  const nCell = 19;
-  const nSq = 15;
-  const nStartX = 438;
-  const nStartY = 64;
-  const nameRects = [];
-
-  for (let r = 0; r < rows; r += 1) {
-    for (let c = 0; c < cols; c += 1) {
-      const x = nStartX + c * nCell;
-      const y = nStartY + r * nCell;
-      const isLetter = nameGrid[r][c];
-      const noise = seededRand(r * 97 + c * 13);
-
-      if (isLetter) {
-        const delay = (0.35 + c * 0.032 + r * 0.015).toFixed(2);
-        const litColor = themeMode === 'dark' ? palette.squares[4] : palette.squares[3];
-        nameRects.push(
-          `<rect x="${x}" y="${y}" width="${nSq}" height="${nSq}" rx="3" fill="${palette.squares[0]}"/>` +
-            `<rect class="name-sq" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${nSq}" height="${nSq}" rx="3" fill="${litColor}"/>`
-        );
-      } else {
-        const baseFill = noise > 0.72 ? palette.squares[1] : palette.squares[0];
-        if (noise > 0.8) {
-          const delay = (noise * 0.8).toFixed(2);
-          nameRects.push(
-            `<rect class="bg-flicker" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${nSq}" height="${nSq}" rx="3" fill="${baseFill}"/>`
-          );
-        } else {
-          nameRects.push(
-            `<rect x="${x}" y="${y}" width="${nSq}" height="${nSq}" rx="3" fill="${baseFill}"/>`
-          );
-        }
-      }
-    }
-  }
-
-  const roleText = config.role || '';
-  const locText = config.location || '';
-  const fontText = `${roleText} ${locText} @${config.username}`;
-  const fontCss = await buildEmbeddedFontCss(fontText);
-
-  const extraCss = `
-    .name-sq {
-      animation: nameLight ${LOOP_SECONDS}s ease-in-out both infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    @keyframes nameLight {
-      0% { opacity: 0; transform: scale(0.6); }
-      5% { opacity: 1; transform: scale(1.06); }
-      10% { opacity: 1; transform: scale(1); }
-      15% { filter: brightness(1.35); }
-      22% { filter: brightness(1); opacity: 1; }
-      82% { opacity: 1; transform: scale(1); }
-      90% { opacity: 0; transform: scale(0.6); }
-      100% { opacity: 0; transform: scale(0.6); }
-    }
-    .bg-flicker {
-      animation: bgPulse ${LOOP_SECONDS}s ease-in-out both infinite;
-    }
-    @keyframes bgPulse {
-      0% { opacity: 1; }
-      6% { opacity: 0.35; }
-      12% { opacity: 1; }
-      82% { opacity: 1; }
-      90% { opacity: 0.4; }
-      100% { opacity: 1; }
-    }
-    .meta-fade {
-      animation: fadeCycle ${LOOP_SECONDS}s ease-out both infinite;
-    }
-  `;
-
+  const height = 270;
+  const name = config.displayName || 'Neeraj KR';
+  const background = themeMode === 'dark' ? '#0d111d' : '#f5f8ff';
+  const border = themeMode === 'dark' ? '#1b2942' : '#d5e0f2';
+  const main = themeMode === 'dark' ? '#e5eaf7' : '#17243a';
+  const secondary = themeMode === 'dark' ? '#a6b0c6' : '#52617a';
+  const accent = '#3478f6';
   const body = `
-    <g>${avatarRects.join('')}</g>
-    <g>${nameRects.join('')}</g>
-    <g class="meta-fade" style="animation-delay:0.9s">
-      <text x="440" y="294" font-size="22" font-weight="700" class="txt-main">${escapeXml(roleText)}</text>
-      <rect x="440" y="324" width="10" height="10" rx="2.5" fill="${palette.squares[3]}"/>
-      <text x="460" y="334" font-size="16" class="txt-sec">${escapeXml(locText)}  ·  @${escapeXml(config.username)}</text>
-    </g>
+    <rect x="2" y="2" width="1276" height="266" rx="16" fill="${background}" stroke="${border}" stroke-width="2"/>
+    <rect x="46" y="40" width="39" height="5" rx="2.5" fill="${accent}"/>
+    <text x="46" y="111" font-size="72" font-weight="700" fill="${main}">${escapeXml(name)}</text>
+    <text x="46" y="165" font-size="27" fill="${secondary}">${escapeXml(config.role)}</text>
+    <path d="M46 198 H1234" stroke="${border}" stroke-width="2"/>
+    <rect x="48" y="221" width="9" height="9" rx="2" fill="${accent}"/>
+    <text x="68" y="231" font-size="19" fill="${secondary}">${escapeXml(config.location)}  ·  @${escapeXml(config.username)}</text>
   `;
-
   return wrapSvg({
-    width,
-    height,
-    palette,
-    fontCss,
-    extraCss,
-    body,
-    title: `${config.name} GitHub Profile Header`,
+    width, height, palette, fontCss: '',
+    extraCss: "svg, text { font-family: Calibri, 'Segoe UI', Arial, sans-serif; }",
+    body, title: `${name} GitHub Profile Header`,
   });
 }
-
 async function renderAboutCard(config, palette) {
   const width = 1280;
   const commits = config.about || [];
@@ -904,7 +803,7 @@ function generateReadme(config, hashes = {}) {
     .join(' ');
 
   return `<p align="center">
-  ${buildPicture('header', `${config.name} — ${config.role}`, '100%', hashes)}
+  ${buildPicture('header', `${config.displayName || config.name} — ${config.role}`, '100%', hashes)}
 </p>
 
 <p align="center">
